@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Crossed blades (the second is cut where it passes under the first) -->
+  <path d="M 3.6 3.6 L 4.09 6.5 L 13.8 16.2 L 16.2 13.8 L 6.5 4.09 Z" stroke-width="2"/>
+  <path d="M 15.25 11.16 L 19.91 6.5 L 20.4 3.6 L 17.5 4.09 L 12.84 8.75" stroke-width="2"/>
+  <path d="M 8.77 12.83 L 7.8 13.8 L 10.2 16.2 L 11.17 15.23" stroke-width="2"/>
+  <!-- Guards, grips and pommels -->
+  <path d="M 13.09 16.91 L 16.91 13.09" stroke-width="1.3"/>
+  <path d="M 15.42 15.42 L 17.55 17.55" stroke-width="1.3"/>
+  <circle cx="18.54" cy="18.54" r="0.85" stroke-width="1.3"/>
+  <path d="M 7.09 13.09 L 10.91 16.91" stroke-width="1.3"/>
+  <path d="M 8.58 15.42 L 6.45 17.55" stroke-width="1.3"/>
+  <circle cx="5.46" cy="18.54" r="0.85" stroke-width="1.3"/>
+</svg>

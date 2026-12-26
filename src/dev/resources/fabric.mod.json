@@ -1,0 +1,16 @@
+{
+    "schemaVersion": 1,
+    "id": "killfeed-devshim",
+    "version": "999.0.0",
+    "name": "Kill Feed dev shim + self-test",
+    "description": "Dev runs only, never shipped. In dev, OneConfig loads as 'oneconfigv1' and OSL as separate modules, so this stands in for the 'oneconfig' and 'osl' ids the released mod depends on.",
+    "environment": "client",
+    "entrypoints": {
+        "client": ["com.ootruffle.killfeed.dev.SelfTest"]
+    },
+    "provides": ["oneconfig", "osl"],
+    "depends": {
+        "oneconfigv1": "*",
+        "osl-entrypoints": "*"
+    }
+}

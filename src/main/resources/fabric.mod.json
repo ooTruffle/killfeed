@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "name": "${mod_name}",
+    "description": "Shows recent kills and final kills in a OneConfig HUD, read from Hypixel kill messages in chat.",
+    "authors": [
+        "ootruffle"
+    ],
+    "contact": {
+        "homepage": "https://github.com/ooTruffle/killfeed",
+        "sources": "https://github.com/ooTruffle/killfeed",
+        "issues": "https://github.com/ooTruffle/killfeed/issues"
+    },
+    "license": "MIT",
+    "icon": "assets/${mod_id}/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "init": [
+            "com.ootruffle.killfeed.KillFeed"
+        ]
+    },
+    "mixins": [
+        "mixins.${mod_id}.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${loader_version}",
+        "minecraft": "1.8.9",
+        "osl": ">=${osl_version}",
+        "oneconfig": ">=${oneconfig_version}",
+        "hypixel-mod-api": "*",
+        "fabric-language-kotlin": "*"
+    }
+}
