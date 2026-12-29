@@ -13,7 +13,7 @@ ploceus {
 
 val modId = "killfeed"
 val modName = "Kill Feed"
-val modVersion = "1.0.0"
+val modVersion = "1.1.0"
 val mcVersion = "1.8.9"
 val loaderVersion = "0.19.5"
 val oslVersion = "0.21.0"

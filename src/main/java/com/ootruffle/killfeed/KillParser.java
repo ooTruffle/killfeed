@@ -23,6 +23,12 @@ public final class KillParser {
 	/** The Pit: "DEATH! by [68] Name" (Name killed you), or just "DEATH!" when nobody did. */
 	private static final Pattern PIT_DEATH = Pattern.compile("^DEATH!(?: by \\[[^\\]]*\\] ([A-Za-z0-9_]{1,16})\\b)?.*");
 
+	/** The Pit: "STREAK! of 160 kills by [120] Name", announced for anyone in the lobby. */
+	private static final Pattern PIT_STREAK = Pattern.compile("^STREAK! of ([0-9,]{1,9}) kills? by \\[[^\\]]*\\] ([A-Za-z0-9_]{1,16})\\b.*");
+
+	/** The Pit: "MEGASTREAK! [98] Name activated OVERDRIVE!". Some add an ending: "MAGNUM OPUS and exploded!". */
+	private static final Pattern PIT_MEGASTREAK = Pattern.compile("^MEGASTREAK! \\[[^\\]]*\\] ([A-Za-z0-9_]{1,16}) activated ([A-Z](?:[A-Z0-9' -]*[A-Z0-9])?)(?![A-Za-z0-9]).*");
+
 	/** Messages containing these are never kills (guild/party/friend notices, bed destruction, chat). */
 	private static final String[] REJECT = {
 		": ", ">", "guild", "party", "friend", "joined", "left", "invited", "disconnected", "reconnected",
@@ -41,7 +47,7 @@ public final class KillParser {
 		ALL,
 		/** "Victim ... by Killer." (Bed Wars, SkyWars, Duels, ...). */
 		STANDARD,
-		/** The Pit's "KILL! on ..." and "DEATH! by ...". */
+		/** The Pit's "KILL! on ...", "DEATH! by ...", "STREAK! of ..." and "MEGASTREAK! ...". */
 		PIT
 	}
 
@@ -70,6 +76,19 @@ public final class KillParser {
 		}
 		String msg = message.trim();
 
+		if (formats != Formats.STANDARD) {
+			Matcher streak = PIT_STREAK.matcher(msg);
+			if (streak.matches()) {
+				String count = streak.group(1).replace(",", "");
+				return count.isEmpty() ? null : KillEvent.streak(streak.group(2), Integer.parseInt(count));
+			}
+		}
+		if (formats != Formats.STANDARD) {
+			Matcher mega = PIT_MEGASTREAK.matcher(msg);
+			if (mega.matches()) {
+				return KillEvent.megastreak(mega.group(1), mega.group(2));
+			}
+		}
 		if (selfName != null && formats != Formats.STANDARD) {
 			Matcher pit = PIT_KILL.matcher(msg);
 			if (pit.matches()) {

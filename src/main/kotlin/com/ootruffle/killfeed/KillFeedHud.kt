@@ -25,6 +25,7 @@ import org.polyfrost.oneconfig.api.hud.v1.HudManager
 /**
  * OneConfig V1 Compose HUD (same base and patterns as Slumber Caps' SlumberHud).
  * One line per kill: "Killer ➜ Victim", names in their team color, with a FINAL tag on final kills.
+ * The Pit's kill streaks show as "Player 160 kill streak", megastreaks as "Player OVERDRIVE".
  *
  * Text style (scale, color, shadow, font) and background come from OneConfig's own HUD options.
  */
@@ -101,6 +102,14 @@ class KillFeedHud : Hud("killfeed_hud.json", "Kill Feed", Category.INFO) {
     }
 
     private fun format(e: KillEvent): String = buildString {
+        if (e.streak > 0) {
+            append(e.killerColor).append(e.killer).append(" §6§l").append(e.streak).append("§r §6kill streak")
+            return@buildString
+        }
+        if (e.megastreak != null) {
+            append(e.killerColor).append(e.killer).append(" §d§l").append(e.megastreak)
+            return@buildString
+        }
         if (e.killer != null) {
             append(e.killerColor).append(e.killer).append("§7")
             append(

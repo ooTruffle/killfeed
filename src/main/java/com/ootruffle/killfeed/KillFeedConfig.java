@@ -1,6 +1,7 @@
 package com.ootruffle.killfeed;
 
 import org.polyfrost.oneconfig.api.config.v1.Config;
+import org.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
 
 /**
@@ -15,6 +16,15 @@ public class KillFeedConfig extends Config {
 
     @Switch(title = "Show Deaths Without a Killer", description = "Like falling into the void with nobody hitting you.", subcategory = KILLS)
     public boolean showSelfDeaths = true;
+
+    @Switch(title = "Show Kill Streaks", description = "The Pit's \"STREAK! of 50 kills by ...\" announcements.", subcategory = KILLS)
+    public boolean showStreaks = true;
+
+    @Slider(title = "Smallest Streak Shown", description = "The Pit announces streaks from 5 kills. Raise this if small ones crowd out kills.", min = 5, max = 100, step = 5, subcategory = KILLS)
+    public int minStreak = 5;
+
+    @Switch(title = "Show Megastreaks", description = "The Pit's megastreak activations, like OVERDRIVE and BEASTMODE.", subcategory = KILLS)
+    public boolean showMegastreaks = true;
 
     @Switch(title = "Final Kills Only", subcategory = KILLS)
     public boolean finalKillsOnly = false;

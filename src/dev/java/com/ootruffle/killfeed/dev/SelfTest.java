@@ -91,6 +91,9 @@ public class SelfTest implements ClientModInitializer {
             KillFeedConfig.INSTANCE.enabled = true;
             KillFeedConfig.INSTANCE.showSelfDeaths = true;
             KillFeedConfig.INSTANCE.finalKillsOnly = false;
+            KillFeedConfig.INSTANCE.showStreaks = true;
+            KillFeedConfig.INSTANCE.minStreak = 5;
+            KillFeedConfig.INSTANCE.showMegastreaks = true;
             KillTracker.checkWorld();
             KillTracker.clear();
             addTabPlayers(mc.getNetHandler(), "Alex", "bob", "TheYonatanM");
@@ -125,6 +128,27 @@ public class SelfTest implements ClientModInitializer {
         check("HUD newest line", "\u00a7f" + self + "\u00a77 \u279c \u00a77TheYonatanM", hud.size() > 1 ? hud.get(1) : "");
         check("HUD death line", "\u00a77\u2716 \u00a7ebob", hud.size() > 0 ? hud.get(0) : "");
         check("HUD final kill line", "\u00a79Alex\u00a77 \u279c \u00a7cbob \u00a7c\u00a7lFINAL", hud.size() > 2 ? hud.get(2) : "");
+
+        // A Pit kill streak by someone who isn't in the tab list
+        chat(mc, "\u00a7c\u00a7lSTREAK!\u00a77 of \u00a7c160 \u00a77kills by \u00a77[120] \u00a7bHeatedBow2", (byte) 1);
+        expectLatest("Pit streak", "HeatedBow2 streak 160");
+        check("HUD streak line", "\u00a7bHeatedBow2 \u00a76\u00a7l160\u00a7r \u00a76kill streak",
+                onClient(() -> new KillFeedHud().currentLines().get(0)));
+        int withStreak = onClient(() -> { KillFeedConfig.INSTANCE.minStreak = 50; return KillTracker.events().size(); });
+        chat(mc, "\u00a7c\u00a7lSTREAK!\u00a77 of \u00a7c5 \u00a77kills by \u00a77[95] \u00a7bAlex", (byte) 1);
+        check("streak below the minimum is hidden", withStreak, onClient(() -> KillTracker.events().size()));
+        onClient(() -> { KillFeedConfig.INSTANCE.minStreak = 5; return null; });
+
+        // A megastreak, first switched off, then on
+        String mega = "\u00a7c\u00a7lMEGASTREAK! \u00a77[98] \u00a7bsyoharu \u00a77activated \u00a7c\u00a7lOVERDRIVE\u00a77!";
+        onClient(() -> { KillFeedConfig.INSTANCE.showMegastreaks = false; return null; });
+        chat(mc, mega, (byte) 1);
+        check("megastreaks can be hidden", withStreak, onClient(() -> KillTracker.events().size()));
+        onClient(() -> { KillFeedConfig.INSTANCE.showMegastreaks = true; return null; });
+        chat(mc, mega, (byte) 1);
+        expectLatest("Pit megastreak", "syoharu megastreak OVERDRIVE");
+        check("HUD megastreak line", "\u00a7bsyoharu \u00a7d\u00a7lOVERDRIVE",
+                onClient(() -> new KillFeedHud().currentLines().get(0)));
 
         // Place a Kill Feed HUD on screen the way OneConfig's editor does, so the screenshot shows the feed.
         Hud placed = onClient(SelfTest::placeHud);

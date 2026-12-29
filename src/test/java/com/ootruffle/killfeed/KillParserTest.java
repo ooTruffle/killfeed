@@ -89,6 +89,39 @@ class KillParserTest {
             assertEquals(expected, parse(message, KillParser.Formats.PIT));
         }
 
+        @ParameterizedTest(name = "{0}")
+        @CsvSource(delimiter = '|', value = {
+            "STREAK! of 160 kills by [120] HeatedBow2  | HeatedBow2 streak 160",
+            "STREAK! of 5 kills by [IV-95] laor_ya_    | laor_ya_ streak 5",
+            "STREAK! of 1,000 kills by [120] bob       | bob streak 1000",
+        })
+        void streaks(String message, String expected) {
+            assertEquals(expected, parse(message, KillParser.Formats.PIT));
+            assertEquals(expected, parse(message, KillParser.Formats.ALL));
+            assertNull(parse(message, KillParser.Formats.STANDARD));
+        }
+
+        @Test
+        void otherStreakMessagesAreIgnored() {
+            assertNull(parse("DEATH STREAK! You gained a consolation Golden Apple :(", KillParser.Formats.PIT));
+        }
+
+        @ParameterizedTest(name = "{0}")
+        @CsvSource(delimiter = '|', value = {
+            "MEGASTREAK! [98] syoharu activated OVERDRIVE!                                   | syoharu megastreak OVERDRIVE",
+            "MEGASTREAK! [99] H1tSelect activated BEASTMODE!                                 | H1tSelect megastreak BEASTMODE",
+            "MEGASTREAK! [97] bob activated HIGHLANDER!                                      | bob megastreak HIGHLANDER",
+            "MEGASTREAK! [98] rayahhh activated TO THE MOON!                                 | rayahhh megastreak TO THE MOON",
+            "MEGASTREAK! [120] VoiceActing activated MAGNUM OPUS and exploded! So smart!     | VoiceActing megastreak MAGNUM OPUS",
+            "MEGASTREAK! [120] bob activated MAGNUM OPUS and promptly exploded!              | bob megastreak MAGNUM OPUS",
+            "MEGASTREAK! [95] Reflechi activated MAGNUM OPUS, then died.                     | Reflechi megastreak MAGNUM OPUS",
+        })
+        void megastreaks(String message, String expected) {
+            assertEquals(expected, parse(message, KillParser.Formats.PIT));
+            assertEquals(expected, parse(message, KillParser.Formats.ALL));
+            assertNull(parse(message, KillParser.Formats.STANDARD));
+        }
+
         @Test
         void assistIsNotAKill() {
             assertNull(parse("ASSIST! on [20] bob 52.3% +5XP +3.10g", KillParser.Formats.PIT));

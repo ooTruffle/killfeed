@@ -72,11 +72,19 @@ public final class KillTracker {
         if (event.killer == null && !cfg.showSelfDeaths) {
             return;
         }
+        if (event.streak > 0 && (!cfg.showStreaks || event.streak < cfg.minStreak)) {
+            return;
+        }
+        if (event.megastreak != null && !cfg.showMegastreaks) {
+            return;
+        }
         if (cfg.finalKillsOnly && !event.finalKill) {
             return;
         }
 
-        event.victimColor = colorBefore(formatted, event.victim);
+        if (event.victim != null) {
+            event.victimColor = colorBefore(formatted, event.victim);
+        }
         if (event.killer != null) {
             event.killerColor = colorBefore(formatted, event.killer);
         }
